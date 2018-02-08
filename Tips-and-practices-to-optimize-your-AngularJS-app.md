@@ -4,10 +4,10 @@ AngularJS is a magic framework. Using it well will drastically improve your prod
 Angular’s magic, indeed, gets often abused. The most striking feature which results in slow applications is watchers.
 
 
- // this code snippet creates a watcher on property
- $scope.$watch("property", (new, old) => {
-    // do something here
-});
+` // this code snippet creates a watcher on property`
+ `$scope.$watch("property", (new, old) => {`
+    `// do something here`
+`});`
 
 
 While this is surely an exciting and powerful feature, it’s also damn slow. Or, at least, it’s slow enough to make us think: do I really need it? Do I have another way to achieve the same thing? My suggestion is: think twice. No, maybe more, but try to avoid watchers as often as possible. In my experience, they can deteriorate the application performance that much to make it unresponsive and sluggish. This is the last thing you may want for your users!
@@ -20,14 +20,14 @@ What’s some other very exciting feature in Angular? Templates, right? Well, th
 **Optimize ng-repeat**
 
 
-// don't do this
-<div ng-repeat="item in myLongList">
- {{ item.property }}
-</div>
-// use track by!
-<div ng-repeat="item in myLongList track by item.id">
- {{ item.property }}
-</div>
+`// don't do this`
+`<div ng-repeat="item in myLongList">`
+ `{{ item.property }}`
+`</div>`
+`// use track by!`
+`<div ng-repeat="item in myLongList track by item.id">`
+ `{{ item.property }}`
+`</div>`
 
 
 What does track by actually do? When myLongList is re-rendered, Angular does not have to rebuild an element which has already been rendered. This speeds up the cycle and avoids useless DOM manipulation.
@@ -53,26 +53,26 @@ So, which one is faster? This depends on the situation. If the elements to be to
 The scope is an object containing the properties which are visible to our templates, and is defined in controllers. A controller can be populated by using the variable $scope and also by using the controller as syntax, which is the preferred way.
 
 
-class Car {
-   constructor($scope) {
-      $scope.color = "red";
-   }
-}
-Car.$inject = ["$scope"];
-<div ng-controller="Car">
-   My car's color is {{ color}}
-</div>
-// or, better
-class Car {
-   constructor() {
-      this.color = "red";
-   }
-}
-angular.module("app").
-   controller("Car", Car);
-<div ng-controller="Car as car">
-   My car's color is {{ car.color}}
-</div>
+c`lass Car {`
+   `constructor($scope) {`
+      `$scope.color = "red";`
+   `}`
+`}`
+`Car.$inject = ["$scope"];`
+`<div ng-controller="Car">`
+   `My car's color is {{ color}}`
+`</div>`
+`// or, better`
+`class Car {`
+   `constructor() {`
+      `this.color = "red";`
+   `}`
+`}`
+`angular.module("app").`
+   `controller("Car", Car);`
+`<div ng-controller="Car as car">`
+   `My car's color is {{ car.color}}`
+`</div>`
 
 
 What’s up with the controller as syntax? What’s so special about it? Its simplicity: it’s just a plain and simple Javascript object. While this is not related to the performance, it’s a quick way to organize our controllers in a much better way.
@@ -82,23 +82,23 @@ What do we need to make sure when working with controllers and scopes? The fact 
 
 
 -- js
-class Controller {
-   constructor(myService) {
-     let vm = this;
-     vm.getDataOnClick = () => {
-        getData();
-     };
-     function getData() {
-         myService.request().then(data => {
-            vm.data = data;
-         });
-     }
-}
-Controller.$inject = ["myService"];
-angular.module("app").
-   controller("controller", Controller);
--- html
-<button ng-click="vm.getDataOnClick()">Load data</button>
+`class Controller {`
+   `constructor(myService) {`
+     `let vm = this;`
+     `vm.getDataOnClick = () => {`
+        `getData();`
+     `};`
+     `function getData() {`
+         `myService.request().then(data => {`
+            `vm.data = data;`
+         `});`
+     `}`
+`}`
+`Controller.$inject = ["myService"];`
+`angular.module("app").`
+   `controller("controller", Controller);`
+`-- html`
+`<button ng-click="vm.getDataOnClick()">Load data</button>`
 
 
 Sometimes, instead, you might need the scope to be manually dirty-checked. The question here is: do you need yo go through your whole scope? Sometimes you do not, and here many people use the wrong feature. Indeed, when you need to only check the current scope (and children), you are better off using scope.$digest() than scope.$apply() as the latter will dirty-check the whole scope(internally, it runs $rootScope.digest())!
@@ -107,38 +107,38 @@ This is quite common inside directives that use, for instance, JQuery events:
 
 
 ...
-function link() {
-   myPlugin.on("someEvent", (data) =>
-      // I need to update the directive's scope
-      scope.$digest(() => {
-         scope.data = data;
-      });
-   });
-}
+`function link() {`
+   `myPlugin.on("someEvent", (data) =>`
+      `// I need to update the directive's scope`
+      `scope.$digest(() => {`
+         `scope.data = data;`
+      `});`
+   `});`
+`}`
 
 **Use $cacheFactory to cache your data**
 $cacheFactory is useful when we need to store some data which can be potentially recalculated. Its usage is very straightforward and in general does not differ from how we use normal memoization.
 
 
-class Controller {
-   constructor(cacheFactory, myService) {
-      let vm = this;
-      vm.myService = myService;
-      vm.cache = $cacheFactory('myCache');
-      vm.data = {...};
-   }
+`class Controller {`
+   `constructor(cacheFactory, myService) {`
+      `let vm = this;`
+      `vm.myService = myService;`
+      `vm.cache = $cacheFactory('myCache');`
+      `vm.data = {...};`
+   `}`
 
-   handleClick(someData) {
-      let vm = this,
-          cached = vm.cache.get(someData);
+   `handleClick(someData) {`
+      `let vm = this,`
+          `cached = vm.cache.get(someData);`
  
-      if (cached) {
-         return cached;
-      }
-      vm.data = vm.myService.heavyMethod(someData);
-      vm.cache.put(someData, data);
-   }
-}
+      `if (cached) {`
+         `return cached;`
+      `}`
+      `vm.data = vm.myService.heavyMethod(someData);`
+      `vm.cache.put(someData, data);`
+   `}`
+`}`
 
 
 **Tools for debugging**
