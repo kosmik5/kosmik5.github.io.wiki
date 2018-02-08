@@ -1,6 +1,7 @@
 AngularJS is a magic framework. Using it well will drastically improve your productivity, code modularity and reusability. Using it badly, instead, will probably end up creating messy code and a very slow application.
 
 **Watchers**
+
 Angular’s magic, indeed, gets often abused. The most striking feature which results in slow applications is watchers.
 
 
@@ -15,6 +16,7 @@ While this is surely an exciting and powerful feature, it’s also damn slow. Or
 Angular’s events system, which can replace sometimes a watcher (if so, better to use them), are also to be avoided as much as possible. When you broadcast an event, indeed, the digest cycle goes through the scope hierarchy each time.
 
 **Directives**
+
 What’s some other very exciting feature in Angular? Templates, right? Well, they come at a price as well. Directives such as ng-show, ng-if, ng-repeat are just great. Yet, they handle the slowest part of our application: the DOM. While Angular provides some ways to speed up these processes, we need to be careful on the amount of stuff we put in our templates.
 
 **Optimize ng-repeat**
@@ -50,6 +52,7 @@ The two directives do achieve the same result but in different ways:
 So, which one is faster? This depends on the situation. If the elements to be toggle is inside a long list, where maybe expressions get re-calculated when the scope changes, you may want to have the node removed from the DOM to avoid useless calculation. However, when often toggling an element’s visibility (a loading spinner? A button?) and is not tied to a scope, ng-show/hide might be better off.
 
 **Scope**
+
 The scope is an object containing the properties which are visible to our templates, and is defined in controllers. A controller can be populated by using the variable $scope and also by using the controller as syntax, which is the preferred way.
 
 
@@ -142,4 +145,5 @@ $cacheFactory is useful when we need to store some data which can be potentially
 
 
 **Tools for debugging**
+
 Even though Batarang is great, I prefer using ngInspector. It’s up to someone’s preference, probably, but in any case using one of those tools is extremely important to understand what is going one with the your scopes. You can find things that may be not needed, things that are repeated, and just debug things that are not working as expected. It also gives you a better understanding of the scope hierarchy.
